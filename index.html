@@ -1,0 +1,980 @@
+<!DOCTYPE HTML>
+<html lang='id'>
+<head>
+  <title>Dim's Tarot Reader</title>
+  <meta name='description' content='Dim's Tarot Reader is a web application that provides tarot card readings and interpretations.'>
+  <meta charset='UTF-8'>
+  <meta name='robots' content='index, follow'>
+  <meta name='keywords' content='tarot, tarot reading, tarot cards, tarot interpretations, tarot meanings, tarot spreads, tarot deck, tarot app, dims tarot reader, tarot online, tarot fortune telling, tarot guidance, tarot insights, tarot divination, tarot symbolism, tarot archetypes, dims tarot'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta property='og:title' content="Dim's Tarot Reader">
+  <meta property='og:image' content='logo.png'>
+  <link rel='icon' href='logo.png' type='image/png'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">    
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Playpen Sans";
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #e0e0e2;
+  }
+  .main-tarot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    perspective: 1000px;
+    width: 30vw;
+    border: 2px solid #1b264f;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(73, 81, 111, 0.5);
+    background-color: white;
+  }
+  .tarot-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 57vh;
+    width: 27vw;
+    border: 2px solid #49516F;
+    border-radius: 10px;
+    border-style: dashed;
+    transition: transform 0.6s ease-in-out;
+    backface-visibility: hidden;
+  }
+  #description {
+    width: 30vw;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #333;
+  }
+  .tarot{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 90vw;
+    padding: 10px;
+    }
+    #shuffle-button{
+    width: 100px;
+    height: 100px;
+    border-radius: 5px;
+    border: 1px solid #49516F;
+    background-color: transparent;
+    font-family: "Playpen Sans";
+    } 
+.main-tarot.card-back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1b264f;
+  border-radius: 10px;
+  transform: rotateY(180deg);
+  transition: transform 0.6s ease-in-out;
+}
+.main-tarot.card-back #arcana,
+.main-tarot.card-back #title,
+.main-tarot.card-back #suite,
+.main-tarot.card-back #orientation,
+.main-tarot.card-back #description {
+  visibility: hidden;
+}</style>
+</head>
+<body>
+  <h3>DIM'S TAROT READER</h3>
+  <a href="https://github.com/Dimasbagussusilo01/DimsTarot">PETUNJUK PENGGUNAAN</a>
+  <div class="tarot">
+  <div class="shuffle">
+    <button id="shuffle-button">Shuffle</button>
+        </div>
+  <div class="deck">
+  <div class="main-tarot card-front">
+    <div class="tarot-card card-front">
+      <p id="arcana">0</p>
+      <p id="title">The Fool</p>
+      <p id="suite">Major Arcana</p>
+      <p id="orientation">Upright</p>
+      </div>
+    </div></div>
+    <p id="description">The Fool represents new beginnings, spontaneity, and a free spirit. It encourages taking risks and embracing the unknown.</p>
+    </div>
+   
+<script type="module">
+ 
+const tarotData = [
+  // === MAJOR ARCANA (22 Kartu) ===
+  {
+    number: "0",
+    title: "Si Pengembara",
+    titleEn: "The Fool",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Beranikan dirimu melangkah menuju awal baru sekarang juga. Lepaskan rasa takut berlebih, percayalah pada proses, dan biarkan rasa ingin tahu menuntunmu menemukan pengalaman berharga.",
+      reversed: "Berhenti sejenak sebelum bertindak gegabah. Jangan biarkan keraguan melumpuhkanmu, namun pastikan kamu sudah memikirkan risikonya agar tidak tersesat karena kurangnya perencanaan."
+    }
+  },
+  {
+    number: "I",
+    title: "Sang Penyihir",
+    titleEn: "The Magician",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Manfaatkan seluruh bakat, keterampilan, dan peluang yang sudah ada di tanganmu. Jangan hanya berangan-angan—mulailah mengambil tindakan nyata untuk mewujudkan apa yang kamu inginkan.",
+      reversed: "Waspadai tindakan manipulatif baik dari luar maupun dari dirimu sendiri. Fokuskan energimu pada rencana yang jelas dan jangan biarkan potensimu terbuang sia-sia karena kurangnya persiapan."
+    }
+  },
+  {
+    number: "II",
+    title: "Pendeta Wanita Agung",
+    titleEn: "The High Priestess",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Tenangkan pikiranmu dan dengarkan suara hatimu lebih dalam. Jangan terburu-buru mengambil keputusan; biarkan intuisi dan kebijaksanaan batin menyingkap jawaban yang sebenarnya.",
+      reversed: "Berhentilah mengabaikan firasatmu sendiri. Gali kembali koneksi dengan batinmu dan waspadai adanya rahasia atau informasi penting yang sengaja disembunyikan darimu."
+    }
+  },
+  {
+    number: "III",
+    title: "Sang Permaisuri",
+    titleEn: "The Empress",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Rawat dirimu dan orang-orang yang kamu sayangi dengan penuh kelembutan. Berikan ruang bagi kreativitasmu untuk tumbuh, dan nikmatilah kelimpahan hidup dengan rasa syukur.",
+      reversed: "Kembalikan perhatianmu pada kebutuhan diri sendiri sebelum sibuk mengurus orang lain. Lepaskan ketergantungan emosional dan cari suasana baru untuk memulihkan inspirasimu yang buntu."
+    }
+  },
+  {
+    number: "IV",
+    title: "Sang Kaisar",
+    titleEn: "The Emperor",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Bangun struktur, disiplin, dan aturan yang tegas dalam hidupmu. Ambil kendali penuh atas situasimu dan bertindaklah secara logis untuk menciptakan fondasi yang kokoh.",
+      reversed: "Kendurkan keinginanmu untuk mengontrol segala hal secara berlebihan. Belajarlah bersikap lebih fleksibel, namun tetap jaga kedisiplinan diri agar tujuanmu tidak berantakan."
+    }
+  },
+  {
+    number: "V",
+    title: "Sang Pemimpin Spiritual",
+    titleEn: "The Hierophant",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Hargai tradisi, nilai-nilai kebijaksanaan, dan carilah bimbingan dari mentor yang lebih berpengalaman. Ikuti sistem yang sudah terbukti baik sebelum mencoba cara baru.",
+      reversed: "Beranilah berpikir mandiri dan tentukan prinsip hidupmu sendiri. Jangan takut keluar dari tradisi atau ekspektasi sosial jika hal itu sudah tidak lagi selaras dengan hati nuranimu."
+    }
+  },
+  {
+    number: "VI",
+    title: "Sang Kekasih",
+    titleEn: "The Lovers",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Ambil keputusan dengan menyelaraskan suara hati dan nilai hidupmu yang paling jujur. Bangun komunikasi yang tulus untuk menjaga keharmonisan dalam setiap hubunganmu.",
+      reversed: "Perbaiki hubungan dengan dirimu sendiri terlebih dahulu sebelum berharap pada orang lain. Hadapi ketidakharmonisan yang ada dengan jujur dan tinjau kembali pilihan yang terasa berat sebelah."
+    }
+  },
+  {
+    number: "VII",
+    title: "Kereta Perang",
+    titleEn: "The Chariot",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Satukan fokus, tekad, dan keberanianmu untuk menaklukkan rintangan yang ada. Jangan biarkan gangguan kecil memecah konsentrasimu—terus melaju menuju targetmu dengan penuh percaya diri.",
+      reversed: "Tarik napas dan kendalikan kembali emosimu. Perkuat disiplin diri dan tentukan satu arah yang pasti sebelum energimu habis karena bergerak tanpa tujuan yang jelas."
+    }
+  },
+  {
+    number: "VIII",
+    title: "Kekuatan",
+    titleEn: "Strength",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Hadapi masalahmu dengan kesabaran, kelembutan, dan ketangguhan batin—bukan dengan amarah. Percayalah bahwa ketenanganmu jauh lebih kuat daripada tekanan apa pun.",
+      reversed: "Singkirkan keraguan terhadap kemampuanmu sendiri. Tenangkan gejolak emosimu sebelum bereaksi, dan gali kembali keberanian yang sebenarnya masih tersimpan di dalam dirimu."
+    }
+  },
+  {
+    number: "IX",
+    title: "Sang Pertapa",
+    titleEn: "The Hermit",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Ambil waktu menyendiri sejenak dari hiruk-pikuk sekitar. Lakukan introspeksi mendalam, karena jawaban yang kamu cari tidak ada di luar sana, melainkan di dalam dirimu sendiri.",
+      reversed: "Jangan biarkan kebutuhan akan ruang pribadi berubah menjadi isolasi yang menyiksa. Bukalah pintu komunikasi dan biarkan orang-orang terdekat menemani langkahmu kembali."
+    }
+  },
+  {
+    number: "X",
+    title: "Roda Keberuntungan",
+    titleEn: "Wheel of Fortune",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Sambut perubahan yang datang dengan pikiran terbuka. Manfaatkan momentum keberuntungan yang sedang berpihak padamu, namun tetaplah rendah hati karena hidup selalu berputar.",
+      reversed: "Jangan melawan arus perubahan yang tidak bisa kamu kendalikan. Bersabarlah melewati fase sulit ini dan gunakan waktu ini untuk memutus kebiasaan lama yang merugikan."
+    }
+  },
+  {
+    number: "XI",
+    title: "Keadilan",
+    titleEn: "Justice",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Bertindaklah dengan jujur, objektif, dan bertanggung jawab penuh atas pilihanmu. Ingatlah bahwa setiap tindakan yang kamu ambil hari ini akan membuahkan konsekuensi yang setimpal.",
+      reversed: "Jangan lari dari tanggung jawab atau menutupi kebenaran. Evaluasi kembali situasimu dengan jujur dan pastikan kamu tidak bersikap berat sebelah terhadap dirimu maupun orang lain."
+    }
+  },
+  {
+    number: "XII",
+    title: "Orang yang Digantung",
+    titleEn: "The Hanged Man",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Berhenti memaksakan keadaan untuk berjalan sesuai maumu. Berserah dirilah sejenak, lepaskan kendali, dan coba lihat masalahmu dari sudut pandang yang sama sekali berbeda.",
+      reversed: "Hentikan kebiasaan menunda-nunda keputusan yang penting. Jangan terus menahan sesuatu yang sudah waktunya dilepaskan—beranilah bergerak agar kamu tidak terjebak di tempat yang sama."
+    }
+  },
+  {
+    number: "XIII",
+    title: "Kematian",
+    titleEn: "Death",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Ikhlaslah menutup babak lama dalam hidupmu. Jangan takut pada perpisahan atau perubahan besar, karena justru dari situlah pintu menuju transformasi dan awal yang lebih baik akan terbuka.",
+      reversed: "Lepaskan ketakutanmu terhadap perubahan yang tak terelakkan. Berhentilah menggenggam masa lalu yang sudah selesai agar kamu bisa bernapas lega dan memulai pemulihan."
+    }
+  },
+  {
+    number: "XIV",
+    title: "Keseimbangan",
+    titleEn: "Temperance",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Jaga keseimbangan dan hindari sikap ekstrem dalam hal apa pun. Latih kesabaranmu dan padukan berbagai aspek hidup dengan tenang agar kedamaian batin tetap terjaga.",
+      reversed: "Segera koreksi gaya hidup atau kebiasaanmu yang sudah berlebihan. Luangkan waktu untuk memulihkan diri dan tata ulang prioritasmu agar tidak mudah tumbang."
+    }
+  },
+  {
+    number: "XV",
+    title: "Sang Iblis",
+    titleEn: "The Devil",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Sadari kebiasaan buruk, obsesi, atau hubungan yang diam-diam membelenggumu. Ingatlah bahwa kamu selalu memiliki kuasa untuk memutus rantai itu begitu kamu berani berkata cukup.",
+      reversed: "Teruskan langkahmu untuk melepaskan diri dari pola pikir atau ikatan yang beracun. Hadapi sisi gelapmu dengan berani dan pilihlah kebebasan yang menyehatkan jiwamu."
+    }
+  },
+  {
+    number: "XVI",
+    title: "Menara",
+    titleEn: "The Tower",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Jangan panik jika rencana lamamu tiba-tiba runtuh. Terimalah guncangan ini sebagai pembersihan agar kamu bisa membangun fondasi hidup baru yang jauh lebih jujur dan kuat.",
+      reversed: "Jangan menunda perubahan penting hanya karena takut menghadapi krisis. Lakukan perbaikan dari dalam secara sadar sebelum situasi memaksamu untuk berubah secara drastis."
+    }
+  },
+  {
+    number: "XVII",
+    title: "Bintang",
+    titleEn: "The Star",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Pertahankan harapanmu dan percayalah bahwa masa-masa sulit sedang berlalu. Biarkan hatimu pulih, perbarui tujuan hidupmu, dan melangkahlah ke depan dengan keyakinan penuh.",
+      reversed: "Jangan biarkan keputusasaan menutup matamu dari kebaikan kecil di sekitarmu. Kembalilah terhubung dengan hal-hal yang memberi makna dan menyalakan kembali semangat hidupmu."
+    }
+  },
+  {
+    number: "XVIII",
+    title: "Bulan",
+    titleEn: "The Moon",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Berhati-hatilah dan jangan langsung percaya pada apa yang terlihat di permukaan. Hadapi kecemasanmu dengan tenang, dan biarkan waktu menyingkap fakta di balik ilusi yang ada.",
+      reversed: "Mulailah melepaskan ketakutan yang selama ini hanya hidup di kepalamu. Ungkapkan perasaan yang terpendam secara jujur agar kebingunganmu perlahan berubah menjadi kejernihan."
+    }
+  },
+  {
+    number: "XIX",
+    title: "Matahari",
+    titleEn: "The Sun",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Nikmatilah kebahagiaan dan keberhasilan yang hadir saat ini dengan sepenuh hati. Bagikan energi positif serta kehangatanmu kepada orang-orang di sekitarmu.",
+      reversed: "Jangan terlalu keras pada dirimu sendiri saat suasana hati sedang meredup. Kembalilah menikmati kesenangan sederhana, namun tetap berpijak pada realitas agar tidak terlalu lengah."
+    }
+  },
+  {
+    number: "XX",
+    title: "Penghakiman",
+    titleEn: "Judgement",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Lakukan evaluasi jujur terhadap masa lalumu, maafkan kesalahan yang telah terjadi, dan sambut panggilan baru dalam hidupmu. Ini saatnya bangkit menjadi versi dirimu yang lebih matang.",
+      reversed: "Hentikan kritik batin yang berlebihan yang hanya menjatuhkan kepercayaan dirimu. Beranilah mendengarkan panggilan hati dan ambil pelajaran dari masa lalu tanpa terjebak di dalamnya."
+    }
+  },
+  {
+    number: "XXI",
+    title: "Dunia",
+    titleEn: "The World",
+    suite: "Major Arcana",
+    meaning: {
+      upright: "Rayakan pencapaian besar yang telah berhasil kamu tuntaskan. Nikmati rasa syukur atas perjalanan panjang ini sebelum kamu membuka lembaran petualangan yang baru.",
+      reversed: "Jangan tergoda mengambil jalan pintas di garis akhir. Selesaikan urusan yang masih menggantung dengan tuntas agar kamu bisa mendapatkan penutupan yang benar-benar melegakan."
+    }
+  },
+
+  // === MINOR ARCANA: WANDS (14 Kartu) ===
+  {
+    number: "Ace",
+    title: "As Tongkat",
+    titleEn: "Ace of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Tangkap peluang dan inspirasi baru yang muncul di depanmu. Jangan menunggu semuanya sempurna—mulailah bergerak sekarang selagi semangatmu masih menyala.",
+      reversed: "Singkirkan gangguan yang menghambat fokusmu. Susun kembali arah dan tujuanmu dengan jelas sebelum mulai menuangkan energi pada ide baru."
+    }
+  },
+  {
+    number: "II",
+    title: "Dua Tongkat",
+    titleEn: "Two of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Mulailah merancang masa depanmu dengan visi yang lebih luas. Beranikan dirimu memikirkan langkah di luar zona nyaman dan susun strategi yang matang.",
+      reversed: "Jangan biarkan rasa takut akan ketidakpastian menahan langkahmu. Lengkapi perencanaanmu agar kamu merasa lebih siap untuk melangkah keluar dari kebiasaan lama."
+    }
+  },
+  {
+    number: "III",
+    title: "Tiga Tongkat",
+    titleEn: "Three of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Perluas jangkauanmu dan bersiaplah menyambut peluang yang lebih besar. Tetaplah melihat jauh ke depan sambil memantau perkembangan dari usaha yang sudah kamu mulai.",
+      reversed: "Jangan membatasi diri dengan bermain terlalu aman. Perbaiki visi jangka panjangmu dan bersabarlah jika ada rencana yang mengalami sedikit keterlambatan."
+    }
+  },
+  {
+    number: "IV",
+    title: "Empat Tongkat",
+    titleEn: "Four of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Luangkan waktu untuk merayakan pencapaian kecil maupun besar bersama orang-orang terdekatmu. Hargai stabilitas dan kehangatan yang sedang kamu miliki saat ini.",
+      reversed: "Fokuslah menciptakan rasa damai dari dalam dirimu sendiri. Selesaikan ketegangan kecil dengan orang-orang sekitar dengan kepala dingin agar kenyamanan kembali terjaga."
+    }
+  },
+  {
+    number: "V",
+    title: "Lima Tongkat",
+    titleEn: "Five of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Hadapi perbedaan pendapat dan persaingan dengan sikap sportif. Jangan mudah terpancing emosi—dengarkan sudut pandang lain untuk menemukan jalan tengah yang konstruktif.",
+      reversed: "Selesaikan konflik batin yang mengganggumu dan berhentilah terus-menerus menghindari masalah. Turunkan ego sejenak agar ketegangan bisa segera mereda."
+    }
+  },
+  {
+    number: "VI",
+    title: "Enam Tongkat",
+    titleEn: "Six of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Terima pengakuan dan apresiasi atas kerja kerasmu dengan bangga. Jadikan keberhasilan ini sebagai bahan bakar kepercayaan diri untuk melangkah lebih jauh, tanpa menjadi sombong.",
+      reversed: "Jangan menggantungkan nilai dirimu sepenuhnya pada pujian orang lain. Kembalikan kepercayaan dirimu dan tetaplah berbangga atas pencapaian yang mungkin tidak dilihat publik."
+    }
+  },
+  {
+    number: "VII",
+    title: "Tujuh Tongkat",
+    titleEn: "Seven of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Pertahankan prinsip dan posisi yang sudah kamu perjuangkan dengan susah payah. Jangan mudah goyah oleh tekanan atau kritik dari luar—berdirilah teguh pada keyakinanmu.",
+      reversed: "Ketahui kapan waktunya berhenti bertarung dan beristirahat. Jika situasinya sudah terlalu menguras tenaga, lepaskan beban yang tidak perlu dan pilih pertempuranmu dengan bijak."
+    }
+  },
+  {
+    number: "VIII",
+    title: "Delapan Tongkat",
+    titleEn: "Eight of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Bergeraklah dengan cepat dan sigap mengikuti momentum yang sedang melaju kencang. Manfaatkan kelancaran komunikasi dan perkembangan ini untuk menuntaskan targetmu.",
+      reversed: "Jangan memaksakan keadaan di saat segalanya sedang melambat. Gunakan masa penundaan ini untuk menata kembali rencana dan menyelaraskan pikiranmu."
+    }
+  },
+  {
+    number: "IX",
+    title: "Sembilan Tongkat",
+    titleEn: "Nine of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Bertahanlah sedikit lagi karena garis finis sudah sangat dekat. Meski terasa melelahkan, jangan biarkan perjuangan panjangmu selama ini berakhir sia-sia.",
+      reversed: "Jangan terlalu defensif atau terus-menerus curiga karena luka masa lalu. Izinkan dirimu beristirahat sejenak dan terimalah bantuan dari orang lain jika kamu membutuhkannya."
+    }
+  },
+  {
+    number: "X",
+    title: "Sepuluh Tongkat",
+    titleEn: "Ten of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Akui bahwa beban yang kamu pikul saat ini sudah terlalu berat. Jangan memaksakan diri mengerjakan semuanya sendirian—mulailah membagi tugas atau menurunkan standar yang menyiksa.",
+      reversed: "Segera lepaskan tanggung jawab yang sebenarnya bukan milikmu. Belajarlah mengatakan tidak dan delegasikan pekerjaan agar kamu terhindar dari kelelahan ekstrem."
+    }
+  },
+  {
+    number: "Page",
+    title: "Pelayan Tongkat",
+    titleEn: "Page of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Ikuti rasa ingin tahumu dan berani bereksperimen dengan ide-ide baru. Biarkan semangat muda dan antusiasmemu membukakan pintu petualangan yang menyegarkan.",
+      reversed: "Fokuskan kembali energimu yang sedang tersebar. Singkirkan pikiran yang meragukan potensimu sendiri dan ubah ide di kepalamu menjadi langkah kecil yang nyata."
+    }
+  },
+  {
+    number: "Knight",
+    title: "Ksatria Tongkat",
+    titleEn: "Knight of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Salurkan gairah dan keberanianmu ke dalam tindakan nyata. Ambil inisiatif dengan penuh percaya diri dan kejar targetmu dengan semangat yang membara.",
+      reversed: "Tahan sikap terburu-buru sebelum mengambil keputusan penting. Selesaikan dulu apa yang sudah kamu mulai agar energimu tidak habis tanpa hasil yang jelas."
+    }
+  },
+  {
+    number: "Queen",
+    title: "Ratu Tongkat",
+    titleEn: "Queen of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Tampilah dengan penuh percaya diri, hangat, dan mandiri. Biarkan pesona dan tekad kuatmu menginspirasi dirimu sendiri maupun orang-orang di sekitarmu.",
+      reversed: "Jaga harga dirimu dan jangan biarkan opini orang lain meredupkan cahayamu. Luangkan waktu untuk menyendiri sejenak guna memulihkan rasa percaya dirimu."
+    }
+  },
+  {
+    number: "King",
+    title: "Raja Tongkat",
+    titleEn: "King of Wands",
+    suite: "Minor Arcana - Wands",
+    meaning: {
+      upright: "Ambil peran kepemimpinan dengan visi yang jelas dan penuh kehormatan. Arahkan energi dan kreativitasmu secara strategis untuk mencapai hasil jangka panjang.",
+      reversed: "Kendalikan sifat impulsif dan jangan memaksakan ekspektasi yang terlalu tinggi pada orang lain. Pimpin dengan ketenangan, bukan dengan kekerasan atau ketergesa-gesaan."
+    }
+  },
+
+  // === MINOR ARCANA: CUPS (14 Kartu) ===
+  {
+    number: "Ace",
+    title: "As Piala",
+    titleEn: "Ace of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Buka hatimu untuk menerima cinta, kedamaian, dan inspirasi emosional yang baru. Biarkan perasaan tulusmu mengalir dan bangun koneksi yang lebih dalam.",
+      reversed: "Berikan kasih sayang yang melimpah itu kepada dirimu sendiri terlebih dahulu. Jangan terus memendam emosi—ekspresikan apa yang kamu rasakan dengan cara yang sehat."
+    }
+  },
+  {
+    number: "II",
+    title: "Dua Piala",
+    titleEn: "Two of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Pelihara hubungan dan kerja sama yang saling menghargai serta seimbang. Investasikan waktumu pada orang-orang yang membalas ketulusanmu dengan energi yang sama.",
+      reversed: "Periksa kembali keseimbangan dalam hubunganmu. Jika komunikasi mulai terganggu atau kepercayaan menipis, bicarakan dengan jujur atau perbaiki hubungan dengan dirimu sendiri dulu."
+    }
+  },
+  {
+    number: "III",
+    title: "Tiga Piala",
+    titleEn: "Three of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Rayakan momen bahagia bersama sahabat atau komunitas yang mendukungmu. Bangun kolaborasi yang menyenangkan dan jangan ragu berbagi tawa.",
+      reversed: "Ambil jarak sejenak untuk menikmati waktu sendiri dan memulihkan energi sosialmu. Batasi pergaulan atau kesenangan berlebihan yang mulai menguras waktumu."
+    }
+  },
+  {
+    number: "IV",
+    title: "Empat Piala",
+    titleEn: "Four of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Angkat kepalamu dan perhatikan peluang baik yang sebenarnya sedang ditawarkan di depanmu. Jangan biarkan rasa bosan atau apatis membuatmu melewatkan berkat yang ada.",
+      reversed: "Lepaskan rasa jenuh dan mulailah membuka diri kembali pada lingkungan sekitar. Selaraskan kembali perasaanmu agar kamu siap menyambut kesempatan baru."
+    }
+  },
+  {
+    number: "V",
+    title: "Lima Piala",
+    titleEn: "Five of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Beri ruang untuk berduka, namun jangan terus menatap apa yang sudah hilang. Berbaliklah dan syukuri apa yang masih tersisa dan masih bisa diperjuangkan dalam hidupmu.",
+      reversed: "Mulailah memaafkan dirimu sendiri atas kegagalan masa lalu. Jadikan pengalaman pahit itu sebagai pelajaran berharga dan beranikan diri untuk melangkah maju."
+    }
+  },
+  {
+    number: "VI",
+    title: "Enam Piala",
+    titleEn: "Six of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Hargai kenangan manis masa lalu dan pelihara ketulusan hati seperti dulu. Terbukalah pada kebaikan sederhana atau pertemuan hangat dengan orang-orang lama.",
+      reversed: "Berhentilah hidup terjebak di masa lalu. Maafkan luka lama, lepaskan nostalgia yang menghambat pertumbuhanmu, dan nikmati hari ini dengan lebih ringan."
+    }
+  },
+  {
+    number: "VII",
+    title: "Tujuh Piala",
+    titleEn: "Seven of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Berhati-hatilah dalam memilih dari sekian banyak tawaran yang tampak indah. Bedakan mana peluang yang realistis dan mana yang hanya angan-angan semata sebelum mengambil keputusan.",
+      reversed: "Sederhanakan pilihanmu dan fokuslah pada satu atau dua hal yang paling sesuai dengan nilai hidupmu. Jangan biarkan terlalu banyak opsi membuatmu bingung dan diam di tempat."
+    }
+  },
+  {
+    number: "VIII",
+    title: "Delapan Piala",
+    titleEn: "Eight of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Beranikan dirimu meninggalkan situasi yang sudah tidak lagi membuatmu bertumbuh. Jangan takut melangkah pergi demi mencari kedamaian dan makna hidup yang lebih dalam.",
+      reversed: "Putuskan dengan tegas apakah kamu ingin mencoba memperbaiki keadaan sekali lagi atau benar-benar pergi. Jangan biarkan ketakutan akan perubahan membuatmu terus bertahan dalam ketidakpuasan."
+    }
+  },
+  {
+    number: "IX",
+    title: "Sembilan Piala",
+    titleEn: "Nine of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Nikmati hasil kerja kerasmu dan syukuri segala kenyamanan yang telah tercapai. Hiduplah di saat ini dengan rasa puas dan hati yang penuh kebahagiaan.",
+      reversed: "Carilah kebahagiaan dari dalam dirimu sendiri, bukan semata-mata dari pencapaian materi. Evaluasi kembali apa yang benar-benar membuat hatimu merasa utuh dan tenang."
+    }
+  },
+  {
+    number: "X",
+    title: "Sepuluh Piala",
+    titleEn: "Ten of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Pelihara keharmonisan dan cinta kasih dalam keluarga maupun hubungan terdekatmu. Jadikan kebahagiaan bersama ini sebagai prioritas dan dasar ketenangan hidupmu.",
+      reversed: "Perbaiki komunikasi yang mulai renggang sebelum jarak semakin melebar. Dengarkan kebutuhan satu sama lain dengan terbuka untuk menyelaraskan kembali nilai yang berbeda."
+    }
+  },
+  {
+    number: "Page",
+    title: "Pelayan Piala",
+    titleEn: "Page of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Percayai bisikan intuisimu dan berani mengekspresikan sisi kreatifmu. Sambut pesan atau kejutan emosional yang datang dengan hati yang terbuka dan polos.",
+      reversed: "Jangan meremehkan suara hatimu sendiri. Kelola emosimu dengan lebih dewasa dan jangan biarkan rasa sensitif berlebihan menghalangi kreativitasmu."
+    }
+  },
+  {
+    number: "Knight",
+    title: "Ksatria Piala",
+    titleEn: "Knight of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Ikuti kata hatimu dan hadirkan sentuhan seni, pesona, serta romantisme dalam apa yang kamu kerjakan. Tawarkan niat tulusmu kepada dunia tanpa rasa ragu.",
+      reversed: "Jaga keseimbangan antara imajinasi dan realitas agar kamu tidak kecewa oleh ekspektasi yang terlalu tinggi. Kendalikan perubahan suasana hatimu dengan lebih bijak."
+    }
+  },
+  {
+    number: "Queen",
+    title: "Ratu Piala",
+    titleEn: "Queen of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Tunjukkan empati dan kasih sayang yang tulus, namun tetap jaga ketenangan emosimu sendiri. Dengarkan intuisimu saat membantu orang lain melewati masa sulit.",
+      reversed: "Tetapkan batasan emosional yang sehat agar kamu tidak kewalahan menyerap masalah orang lain. Prioritaskan perawatan diri dan hindari ketergantungan emosional."
+    }
+  },
+  {
+    number: "King",
+    title: "Raja Piala",
+    titleEn: "King of Cups",
+    suite: "Minor Arcana - Cups",
+    meaning: {
+      upright: "Tetaplah tenang, bijaksana, dan diplomatis di tengah situasi yang penuh tekanan. Kendalikan emosimu dengan matang tanpa mematikan rasa peduli kepada sesama.",
+      reversed: "Jangan memendam perasaanmu terus-menerus hingga meledak di saat yang tidak tepat. Berikan belas kasih pada dirimu sendiri dan kelola suasana hatimu dengan jujur."
+    }
+  },
+
+  // === MINOR ARCANA: SWORDS (14 Kartu) ===
+  {
+    number: "Ace",
+    title: "As Pedang",
+    titleEn: "Ace of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Gunakan kejernihan pikiran dan logika tajammu untuk memotong kebingungan yang ada. Ungkapkan kebenaran dengan tegas dan manfaatkan terobosan ide baru ini.",
+      reversed: "Tunda keputusan besar jika pikiranmu masih terasa berkabut. Evaluasi ulang rencanamu secara tenang hingga kamu benar-benar mendapatkan kejelasan."
+    }
+  },
+  {
+    number: "II",
+    title: "Dua Pedang",
+    titleEn: "Two of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Berhentilah menutup mata dari kenyataan yang ada. Timbang kedua pilihan secara objektif, dan beranikan dirimu keluar dari kebuntuan dengan membuat keputusan.",
+      reversed: "Kurangi asupan informasi yang hanya membuat kepalamu semakin penuh. Tenangkan pikiranmu dari kebingungan agar kamu bisa melihat pilihan terbaik dengan jelas."
+    }
+  },
+  {
+    number: "III",
+    title: "Tiga Pedang",
+    titleEn: "Three of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Izinkan dirimu merasakan kesedihan dan kecewa dengan jujur tanpa menahannya. Menerima rasa sakit adalah langkah pertama agar luka batinmu bisa benar-benar pulih.",
+      reversed: "Hentikan kebiasaan menyalahkan dan berbicara kasar pada dirimu sendiri. Mulailah melepaskan kepedihan itu sedikit demi sedikit dan beri ruang bagi optimisme untuk masuk."
+    }
+  },
+  {
+    number: "IV",
+    title: "Empat Pedang",
+    titleEn: "Four of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Beristirahatlah sekarang sebelum tubuh dan pikiranmu benar-benar menyerah. Jauhkan diri sejenak dari kebisingan untuk memulihkan energi melalui tidur atau meditasi.",
+      reversed: "Waspadai tanda-tanda kelelahan ekstrem dalam dirimu. Jangan terus memaksa bekerja—segera ambil jeda dan renungkan kembali ritme hidupmu."
+    }
+  },
+  {
+    number: "V",
+    title: "Lima Pedang",
+    titleEn: "Five of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Pikirkan baik-baik apakah argumen ini benar-benar layak dimenangkan. Jangan korbankan hubungan baik atau ketenangan batinmu hanya demi memuaskan ego.",
+      reversed: "Bukalah pintu untuk rekonsiliasi dan beranilah meminta maaf jika diperlukan. Lepaskan dendam masa lalu agar kamu bisa melangkah dengan lebih damai."
+    }
+  },
+  {
+    number: "VI",
+    title: "Enam Pedang",
+    titleEn: "Six of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Tinggalkan situasi yang penuh gejolak dan melangkahlah menuju perairan yang lebih tenang. Jangan membawa beban emosi masa lalu ke dalam babak baru hidupmu.",
+      reversed: "Hadapi dan selesaikan urusan lama yang masih menggantung agar tidak terus membebani pikiranmu. Berhentilah melawan transisi yang sebenarnya bertujuan menyelamatkanmu."
+    }
+  },
+  {
+    number: "VII",
+    title: "Tujuh Pedang",
+    titleEn: "Seven of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Bertindaklah dengan cerdas, strategis, dan waspada terhadap kemungkinan tipu daya di sekitarmu. Lindungi dirimu dengan bijak dan pastikan langkahmu tetap berintegritas.",
+      reversed: "Berhentilah membohongi dirimu sendiri atau menyimpan rahasia yang menggerogoti ketenanganmu. Hadapi kenyataan dengan jujur dan yakini bahwa kamu pantas atas keberhasilanmu."
+    }
+  },
+  {
+    number: "VIII",
+    title: "Delapan Pedang",
+    titleEn: "Eight of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Sadari bahwa penjara yang membatasimu saat ini sebagian besar dibuat oleh pikiran negatifmu sendiri. Buka penutup matamu—kamu sebenarnya memiliki kekuatan untuk berjalan keluar.",
+      reversed: "Mulailah membongkar keyakinan negatif yang selama ini mengekangmu. Redam suara kritik di kepalamu dan ambil langkah pertama menuju kebebasan berpikir."
+    }
+  },
+  {
+    number: "IX",
+    title: "Sembilan Pedang",
+    titleEn: "Nine of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Jangan biarkan kecemasan mengambil alih ketenangan tidur dan pikiranmu. Bedakan antara fakta yang nyata dan skenario terburuk yang hanya diciptakan oleh rasa takutmu.",
+      reversed: "Jangan memikul ketakutan yang mendalam itu sendirian. Beranilah berbicara terbuka dan carilah bantuan dari teman terpercaya atau tenaga profesional."
+    }
+  },
+  {
+    number: "X",
+    title: "Sepuluh Pedang",
+    titleEn: "Ten of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Terima kenyataan pahit bahwa situasi ini memang sudah berakhir. Meski terasa menyakitkan, yakinlah bahwa kamu sudah melewati titik terendah dan fajar baru akan segera terbit.",
+      reversed: "Fokuslah pada proses pemulihan dan jangan lagi memaksakan sesuatu yang sudah hancur. Bangkitlah perlahan dan biarkan luka itu mengering seiring waktu."
+    }
+  },
+  {
+    number: "Page",
+    title: "Pelayan Pedang",
+    titleEn: "Page of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Salurkan rasa ingin tahumu untuk mempelajari hal baru dan menggali informasi secara mendalam. Gunakan komunikasi yang cerdas dan jujur dalam menyampaikan idemu.",
+      reversed: "Jangan hanya pandai berbicara tanpa tindakan nyata. Pikirkan masak-masak sebelum berucap atau bertindak agar tidak memicu kesalahpahaman."
+    }
+  },
+  {
+    number: "Knight",
+    title: "Ksatria Pedang",
+    titleEn: "Knight of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Manfaatkan ketajaman pikiran dan ambisimu untuk menerobos hambatan dengan cepat. Bertindaklah tegas, namun pastikan kamu tetap memiliki arah yang terukur.",
+      reversed: "Perlambat ritmemu dan jangan bertindak impulsif tanpa memikirkan dampaknya. Fokuskan pikiranmu agar tidak mudah gelisah atau mengalami kelelahan mental."
+    }
+  },
+  {
+    number: "Queen",
+    title: "Ratu Pedang",
+    titleEn: "Queen of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Sampaikan pikiranmu secara lugas, jujur, dan objektif. Tetapkan batasan pribadi yang tegas agar kamu tetap mandiri dan tidak mudah dimanfaatkan orang lain.",
+      reversed: "Jaga keseimbangan antara ketegasan dan empati. Jangan biarkan emosi sesaat mengaburkan penilaianmu, namun hindari pula bersikap terlalu dingin dan menutup hati."
+    }
+  },
+  {
+    number: "King",
+    title: "Raja Pedang",
+    titleEn: "King of Swords",
+    suite: "Minor Arcana - Swords",
+    meaning: {
+      upright: "Gunakan kecerdasan, otoritas, dan logika yang adil dalam mengambil keputusan penting. Berpijaklah teguh pada kebenaran tanpa membiarkan emosi mengacaukan pertimbanganmu.",
+      reversed: "Gunakan kekuatan intelektual dan pengaruhmu dengan penuh tanggung jawab. Hindari sikap manipulatif dan pastikan ketegasanmu tidak berubah menjadi kesewenang-wenangan."
+    }
+  },
+
+  // === MINOR ARCANA: PENTACLES (14 Kartu) ===
+  {
+    number: "Ace",
+    title: "As Koin",
+    titleEn: "Ace of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Sambut peluang finansial atau karier baru yang datang dengan perencanaan nyata. Tanam benih usaha itu hari ini untuk menuai stabilitas dan kelimpahan di masa depan.",
+      reversed: "Jangan sampai kamu kehilangan kesempatan berharga karena kurangnya persiapan. Evaluasi kembali strategi keuanganmu agar potensi yang ada tidak menguap begitu saja."
+    }
+  },
+  {
+    number: "II",
+    title: "Dua Koin",
+    titleEn: "Two of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Kelola waktu, keuangan, dan berbagai tanggung jawabmu dengan fleksibel. Belajarlah beradaptasi di tengah perubahan tanpa kehilangan keseimbangan.",
+      reversed: "Kurangi komitmen yang sudah melebihi kapasitasmu. Susun ulang daftar prioritas dan rapikan manajemen waktumu agar segalanya tidak berantakan."
+    }
+  },
+  {
+    number: "III",
+    title: "Tiga Koin",
+    titleEn: "Three of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Bekerjasamalah dengan tim dan hargai keahlian setiap orang yang terlibat. Terus belajar sambil menerapkan idemu secara konsisten demi hasil yang berkualitas tinggi.",
+      reversed: "Perbaiki komunikasi dalam tim agar tidak terjadi ketidakselarasan visi. Jangan memaksakan diri bekerja sendirian jika kolaborasi bisa membuat hasil jauh lebih baik."
+    }
+  },
+  {
+    number: "IV",
+    title: "Empat Koin",
+    titleEn: "Four of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Kelola keuanganmu dengan cermat untuk membangun rasa aman, namun jangan biarkan ketakutan akan kekurangan membuatmu menjadi kikir dan enggan berbagi.",
+      reversed: "Kendalikan pengeluaran impulsif dan perbaiki kebiasaan finansialmu. Di sisi lain, belajarlah melepaskan keterikatan berlebihan pada materi agar hatimu lebih tenang."
+    }
+  },
+  {
+    number: "V",
+    title: "Lima Koin",
+    titleEn: "Five of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Jangan biarkan kesulitan finansial membuatmu merasa terisolasi dan putus asa. Bukalah matamu—uluran tangan dan bantuan sebenarnya ada di dekatmu jika kamu mau memintanya.",
+      reversed: "Pertahankan usahamu untuk bangkit dari masa-masa sulit ini. Mulailah membangun kembali kepercayaan diri dan keamanan finansialmu sedikit demi sedikit."
+    }
+  },
+  {
+    number: "VI",
+    title: "Enam Koin",
+    titleEn: "Six of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Jaga keseimbangan yang sehat antara memberi dan menerima. Bagikan rezeki atau bantuanmu dengan tulus, dan terimalah dukungan dari orang lain tanpa rasa sungkan.",
+      reversed: "Pastikan kamu sudah mencukupi kebutuhan dirimu sendiri sebelum membantu orang lain. Selesaikan tanggungan atau utang yang ada dan hindari pemberian yang terasa berat sebelah."
+    }
+  },
+  {
+    number: "VII",
+    title: "Tujuh Koin",
+    titleEn: "Seven of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Berhenti sejenak untuk mengevaluasi perkembangan dari usaha yang sudah kamu tanam. Bersabarlah dan tetap fokus pada hasil jangka panjang yang berkelanjutan.",
+      reversed: "Periksa kembali arah usahamu jika hasil yang didapat terasa stagnan. Jangan terburu-buru menyerah—perbaiki strategi dan miliki visi jangka panjang yang lebih jelas."
+    }
+  },
+  {
+    number: "VIII",
+    title: "Delapan Koin",
+    titleEn: "Eight of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Tekuni proses belajar dan asah keterampilanmu dengan penuh dedikasi. Konsistensi dalam mengerjakan hal-hal kecil setiap hari akan mengantarmu menuju penguasaan yang hebat.",
+      reversed: "Jangan terjebak dalam perfeksionisme yang justru membuatmu tidak selesai-selesai. Pastikan kerja kerasmu diarahkan pada hal yang benar-benar memberikan dampak nyata."
+    }
+  },
+  {
+    number: "IX",
+    title: "Sembilan Koin",
+    titleEn: "Nine of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Nikmati kemandirian dan hasil kerja keras yang telah kamu bangun dengan susah payah. Hargai pencapaianmu dan izinkan dirimu merasakan kenyamanan hidup dengan tenang.",
+      reversed: "Jangan mengukur seluruh nilai dirimu hanya dari uang atau kesibukan kerja. Luangkan waktu untuk beristirahat dan menikmati buah dari perjuanganmu sendiri."
+    }
+  },
+  {
+    number: "X",
+    title: "Sepuluh Koin",
+    titleEn: "Ten of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Bangunlah keamanan finansial dan warisan kebaikan yang bisa dinikmati jangka panjang bersama keluarga. Pelihara stabilitas yang telah kamu raih dengan penuh tanggung jawab.",
+      reversed: "Jangan biarkan urusan materi merusak keharmonisan keluarga atau hubunganmu. Waspadai keputusan finansial berisiko tinggi dan utamakan fondasi yang sehat."
+    }
+  },
+  {
+    number: "Page",
+    title: "Pelayan Koin",
+    titleEn: "Page of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Manfaatkan momentum ini untuk mempelajari keterampilan praktis yang dapat meningkatkan kondisi finansialmu. Susun langkah awal yang realistis dan jalani dengan tekun.",
+      reversed: "Hentikan kebiasaan menunda-nunda pekerjaan penting. Jadikan kegagalan sebelumnya sebagai pelajaran berharga dan mulailah bergerak dari hal yang paling kecil."
+    }
+  },
+  {
+    number: "Knight",
+    title: "Ksatria Koin",
+    titleEn: "Knight of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Tetaplah konsisten, disiplin, dan dapat diandalkan dalam menjalankan rutinitasmu. Meski prosesnya terasa lambat, ketekunanmu akan membuahkan hasil yang sangat kokoh.",
+      reversed: "Jangan biarkan rasa bosan atau perfeksionisme membuatmu merasa terjebak di tempat. Berikan sedikit variasi pada rutinitasmu agar semangat kerja kembali menyala."
+    }
+  },
+  {
+    number: "Queen",
+    title: "Ratu Koin",
+    titleEn: "Queen of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Kelola urusan keuangan dan kehidupan sehari-harimu dengan praktis, hangat, dan terencana. Ciptakan kenyamanan bagi dirimu sendiri sekaligus orang-orang yang kamu sayangi.",
+      reversed: "Seimbangkan kembali waktu antara pekerjaan dan kehidupan pribadi. Jangan lupa merawat kebutuhan dirimu sendiri di tengah kesibukan mengurus banyak hal."
+    }
+  },
+  {
+    number: "King",
+    title: "Raja Koin",
+    titleEn: "King of Pentacles",
+    suite: "Minor Arcana - Pentacles",
+    meaning: {
+      upright: "Pimpin urusan finansial dan kariermu dengan disiplin, kebijaksanaan, serta visi yang stabil. Gunakan kelimpahan yang kamu miliki untuk membangun keamanan yang kokoh bagi masa depan.",
+      reversed: "Hindari sikap keras kepala dan jangan terobsesi berlebihan pada status maupun kekayaan. Kelola keuanganmu dengan lebih bijak dan tetaplah membumi."
+    }
+  }
+];
+  // === FISHER-YATES SHUFFLE ===
+  function fisherYatesShuffle(array) {
+    const shuffled = [...array]; // copy agar array asli tidak berubah
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  // Siapkan dek yang sudah dikocok
+  let deck = fisherYatesShuffle(tarotData);
+
+  // Ambil elemen DOM
+  const shuffleBtn = document.getElementById("shuffle-button");
+  const arcanaEl = document.getElementById("arcana");
+  const titleEl = document.getElementById("title");
+  const suiteEl = document.getElementById("suite");
+  const orientationEl = document.getElementById("orientation");
+  const descEl = document.getElementById("description");
+  const cardContainer = document.querySelector(".tarot-card");
+  const mainTarot = document.querySelector(".main-tarot");
+const frontCard = document.querySelector(".card-front");
+let isAnimating = false;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function drawCard() {
+  if (isAnimating) return;
+  isAnimating = true;
+
+  descEl.textContent = "";
+
+  mainTarot.classList.remove("card-front");
+  mainTarot.classList.add("card-back");
+
+  await sleep(600);
+
+  if (deck.length === 0) {
+    deck = fisherYatesShuffle(tarotData);
+  }
+
+  const card = deck.pop();
+  const isReversed = Math.random() < 0.5;
+  const orientationText = isReversed ? "Reversed" : "Upright";
+
+  arcanaEl.textContent = card.number;
+  titleEl.textContent = card.title;
+  suiteEl.textContent = card.suite;
+  orientationEl.textContent = orientationText;
+
+  descEl.textContent = isReversed
+    ? card.meaning.reversed
+    : card.meaning.upright;
+
+  if (isReversed) {
+    frontCard.style.borderColor = "#a4243b";
+    orientationEl.style.color = "#a4243b";
+  } else {
+    frontCard.style.borderColor = "#49516F";
+    orientationEl.style.color = "#1b264f";
+  }
+
+  mainTarot.classList.remove("card-back");
+  mainTarot.classList.add("card-front");
+
+  await sleep(600);
+
+  isAnimating = false;
+}
+
+shuffleBtn.addEventListener("click", drawCard);
+
+  shuffleBtn.addEventListener("click", drawCard);
+</script>
+
+</body>
+</html>
